@@ -1,4 +1,5 @@
 ﻿
+using System.Diagnostics.Tracing;
 using System.Globalization;
 using System.Text;
 
@@ -244,33 +245,113 @@ using System.Text;
 //Console.WriteLine(res);
 //2
 
-Console.Write("enter text to check: ");
-string enter = Console.ReadLine()!;
+//Console.Write("enter text to check: ");
+//string enter = Console.ReadLine()!;
 
-string reverse = "";
-for (int i = enter.Length-1; i >=0; i--)
-{
-reverse+=(enter[i]);
-}
+//string reverse = "";
+//for (int i = enter.Length-1; i >=0; i--)
+//{
+//reverse+=(enter[i]);
+//}
 
-if (enter == reverse)
-    Console.WriteLine("palindrom");
-else
-    Console.WriteLine("not palindrome");
+//if (enter == reverse)
+//    Console.WriteLine("palindrom");
+//else
+//    Console.WriteLine("not palindrome");
 
 //3
 
+//string text = "ohuwIUFYrgugwrIUHGOoehguoOGUIegw";
 
+//int size = text.Length;
+//double small=0;
+//double big=0;
 
-//foreach (var item in s1)
-//{
-//    Char.IsLower(item);
-//}
+//for (int i = 0; i < size; i++)
+//    if (char.IsLower(text[i]))
+//        small++;
 
+//for (int i = 0; i < size; i++)
+//    if (char.IsUpper(text[i]))
+//        big++;
+
+//double percentS = (small / size)*100;
+//double percentB = (big / size)*100;
+
+//Console.WriteLine(text);
+//Console.WriteLine();
+//Console.WriteLine($"percent of small letters: {Math.Round(percentS)}");
+//Console.WriteLine($"percent of big letters: {Math.Round(percentB)}");
 
 //4substr
+
+//string[]arr={ "apple", "fish", "coal" };
+
+//Console.Write("enter length of word to change symbols: ");
+//string ie = Console.ReadLine()!;
+//int length=int.Parse(ie);
+
+//for(int i=0; i<arr.Length; i++)
+//{
+//    if (arr[i].Length == length)
+//    {
+//       arr[i]= arr[i].Substring(0, arr[i].Length - 3)+"$$$";
+//    }
+//}
+
+//foreach(string str in arr)
+//{
+//    Console.WriteLine(str);
+//}
+
 //5split
+
+//string[] arr = { "apple", "fish", "coal" };
+
+//Console.Write("enter number of the word: ");
+//string ne = Console.ReadLine()!;
+//int num = int.Parse(ne);
+
+//if(num>=1 && num <= arr.Length)
+//{
+//    string word = arr[num - 1];
+//    char letter = word[0];
+
+//    Console.WriteLine($"word: {word}");
+//    Console.WriteLine($"letter: {letter}");
+//}
+//else
+//{
+//    Console.WriteLine("error");
+//}
+
 //6split, join(*)
+
+//string line = " dog fish  oak ";
+//string[]splitLine=line.Split(new char[] { ' ', '\n', '.', ',', '!', '?' },StringSplitOptions.RemoveEmptyEntries);
+//string joined=string.Join("*",splitLine);
+
+//Console.WriteLine(joined);
+
 //7string builder,contains
+
+StringBuilder builder= new StringBuilder();
+
+Console.WriteLine("enter words: ");
+string enter;
+
+do
+{
+    enter = Console.ReadLine()!;
+    builder.Append(enter+" ");
+} while (!enter.EndsWith("."));
+
+string line = builder.ToString();
+
+string[] splitLine = line.Split(new char[] { ' ', '\n', ',', '!', '?' }, StringSplitOptions.RemoveEmptyEntries);
+string joined = string.Join(", ", splitLine);
+
+Console.WriteLine($"result: {joined}");
+
 
 
